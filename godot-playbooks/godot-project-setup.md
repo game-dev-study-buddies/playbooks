@@ -103,31 +103,11 @@ gh repo create <owner>/<project-name> --private --source=. --push --description 
 - **Git LFS** installed (one-time per machine).
   - **macOS:** `brew install git-lfs && git lfs install`
   - **Windows:** `choco install git-lfs` **(unverified)**, then `git lfs install`
-- **External editor** — Cursor or VS Code, with the **godot-tools**
-  extension for GDScript syntax, LSP autocomplete, and debugger
-  integration. Install from the extension marketplace
-  (https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools).
-
-### Wire Godot to the external editor
-
-After Godot is installed and the project is open (Step 1):
-
-1. **Editor → Editor Settings → Text Editor → External**.
-2. **Use External Editor** = checked.
-3. **Exec Path** = absolute path to your editor binary.
-   - **Cursor (macOS):** `/Applications/Cursor.app/Contents/MacOS/Cursor`
-   - **VS Code (macOS):** `/Applications/Visual Studio Code.app/Contents/MacOS/Electron` (or use `which code` if the `code` CLI is on PATH)
-   - **Windows:** **(unverified)** — typically under `%LOCALAPPDATA%\Programs\`
-4. **Exec Flags** = `{project} --goto {file}:{line}:{col}`
-
-Then in Cursor/VS Code, open the project folder once and ensure
-godot-tools picks up the running Godot editor (it auto-detects the
-GDScript LSP on port 6005).
-
-> **Gotcha — LSP port collision.** Only one Godot editor can serve
-> the LSP at a time. If autocomplete in Cursor stops working, check
-> that Godot is still open and that no other Godot project is also
-> running.
+- **External editor** (optional) — Cursor or VS Code with the
+  **godot-tools** extension for GDScript syntax, LSP autocomplete,
+  and debugger integration. See [`external-editor.md`](external-editor.md)
+  for the wrapper-script setup that makes the godot-tools LSP
+  actually activate.
 
 ---
 
@@ -1032,6 +1012,10 @@ Full reference: https://docs.godotengine.org/en/stable/tutorials/editor/command_
 
 ## Related
 
+- `external-editor.md` — VS Code / Cursor integration via wrapper
+  script so the godot-tools LSP activates with the project as
+  workspace. Optional, but recommended over Godot's built-in script
+  editor for non-trivial GDScript work.
 - `godot-itch-ci-cd.md` — CI/CD companion to this playbook. Replaces
   the manual Steps 9 + 10d with GitHub Actions (`firebelley/godot-export`
   + butler) once the manual flow is fluent.
